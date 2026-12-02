@@ -11,12 +11,14 @@ Question10();
 Question11();
 Question12();
 Question13();
+Question14();
+Question15();
 
 static void Question1()
 {
     System.Console.WriteLine("Welcome to CSCI 1250!");
     System.Console.WriteLine("My motto is \"Practice makes progress.\"");
-    System.Console.WriteLine("Time to write some code.\n");
+    System.Console.WriteLine("Time to write some code.");
 }
 
 static void Question2()
@@ -29,7 +31,7 @@ static void Question2()
     System.Console.WriteLine($"Item: {itemName}");
     System.Console.WriteLine($"Quantity: {quantity}");
     System.Console.WriteLine($"Price: {price.ToString("F2")}");
-    System.Console.WriteLine($"In stock: {inStock}\n");
+    System.Console.WriteLine($"In stock: {inStock}");
 }
 
 static void Question3()
@@ -184,10 +186,10 @@ static void Question12()
 
 static void Question13()
 {
-    int[] numbers = [5];
+    int[] numbers = new int[5];
     for(int i = 0; i < 5; i++)
     {
-        System.Console.WriteLine("Please enter a number: ");
+        System.Console.WriteLine($"Enter number {i + 1}: ");
         numbers[i] = int.Parse(Console.ReadLine());
     }
     System.Console.WriteLine("In reverse order: ");
@@ -196,4 +198,37 @@ static void Question13()
             System.Console.WriteLine($"{numbers[j]}");
         }
 
+}
+
+static void Question14()
+{
+    System.Console.WriteLine("Please give me a word: ");
+    string word = Console.ReadLine();
+    System.Console.WriteLine($"Length: {word.Length}");
+    System.Console.WriteLine($"Uppercase: {word.ToUpper()}");
+    System.Console.WriteLine($"First Letter: {word[0]}");
+    System.Console.WriteLine($"Last letter: {word[word.Length - 1]}");
+}
+
+static void Question15()
+{
+    string projectFolder = Path.GetFullPath(
+    Path.Combine(AppContext.BaseDirectory, "..", "..", ".."));
+    Directory.SetCurrentDirectory(projectFolder);
+
+    const string FOOD_FILE = "food.txt";
+    string[] foods = new string[3];
+    System.Console.WriteLine("I am now going to ask you for your top 3 favorite foods.");
+    for(int i = 0; i < 3; i++)
+    {
+        System.Console.WriteLine($"Please enter favorite food number {i + 1}? ");
+        foods[i] = Console.ReadLine();
+    }
+    File.WriteAllLines(FOOD_FILE, foods);
+    System.Console.WriteLine("Saved to foods.txt. Here is what the file contains:");
+    string[] storedFoods = File.ReadAllLines(FOOD_FILE);
+    foreach (string food in storedFoods)
+    {
+        System.Console.WriteLine(food);
+    }
 }
